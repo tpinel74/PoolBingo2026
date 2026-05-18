@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pool Party Bingo — Columbia Association Summer 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', Arial, sans-serif;
+      background: #f4f6f8;
+      color: #333;
+      padding: 2rem 1rem;
+    }
+
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    /* ---- HEADER ---- */
+    .ca-header {
+      background: #003078;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ca-header-logo {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.04em;
+    }
+
+    .ca-header-logo span {
+      color: #64a70b;
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      background: #003078;
+      padding: 3rem 2.5rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid #64a70b;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: -60px; top: -60px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: #0070ba;
+      opacity: 0.2;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: 80px; bottom: -80px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: #64a70b;
+      opacity: 0.15;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #64a70b;
+      margin-bottom: 0.75rem;
+      position: relative; z-index: 1;
+    }
+
+    .hero-title {
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      position: relative; z-index: 1;
+    }
+
+    .hero-title span { color: #ffb512; }
+
+    .hero-sub {
+      font-size: 17px;
+      color: rgba(255,255,255,0.85);
+      max-width: 500px;
+      line-height: 1.65;
+      margin-bottom: 1.75rem;
+      position: relative; z-index: 1;
+    }
+
+    .hero-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      position: relative; z-index: 1;
+    }
+
+    .pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 100px;
+      padding: 5px 15px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ---- DESIGN SPACE ---- */
+    .design-space {
+      background: #edf3f9;
+      border: 2px dashed #b3cfe8;
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      margin: 2rem 2.5rem;
+      color: #6b8db0;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .design-space p { margin-bottom: 0.25rem; }
+    .design-space .sub { font-weight: 400; font-size: 12px; color: #8aaac8; }
+
+    /* ---- CONTENT AREA ---- */
+    .content { padding: 0 2.5rem 2.5rem; }
+
+    /* ---- SECTION ---- */
+    .section { margin-bottom: 2.25rem; }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #64a70b;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .section-heading {
+      font-size: 26px;
+      font-weight: 900;
+      color: #003078;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .prose {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #555;
+      margin-bottom: 1rem;
+      max-width: 640px;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e8e8e8;
+      margin: 2rem 0;
+    }
+
+    /* ---- POOLS ---- */
+    .pools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 1rem 0;
+    }
+
+    .pool-tag {
+      background: #e8f1f9;
+      border: 1px solid #b3cfe8;
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #003078;
+    }
+
+    .pool-tag.green {
+      background: #edf6e0;
+      border-color: #a8d470;
+      color: #2d5a00;
+    }
+
+    /* ---- HOW TO PLAY ---- */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin: 1rem 0;
+    }
+
+    .step {
+      background: #f7f9fb;
+      border-radius: 10px;
+      border: 1px solid #e0e0e0;
+      padding: 1.25rem 1rem;
+    }
+
+    .step-num {
+      font-size: 30px;
+      font-weight: 900;
+      color: #ff5200;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #003078;
+      margin-bottom: 0.3rem;
+    }
+
+    .step-desc {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.55;
+    }
+
+    /* ---- PRIZE ---- */
+    .prize-card {
+      background: #003078;
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      margin: 1rem 0;
+    }
+
+    .prize-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffb512;
+      margin-bottom: 0.5rem;
+    }
+
+    .prize-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.88);
+      max-width: 560px;
+      margin-bottom: 1.25rem;
+    }
+
+    .prize-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .prize-stat {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 8px;
+      padding: 7px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .party-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin: 1rem 0;
+    }
+
+    .party-item {
+      background: #f7f9fb;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      padding: 0.9rem 1rem;
+    }
+
+    .party-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #999;
+      margin-bottom: 0.3rem;
+    }
+
+    .party-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: #003078;
+    }
+
+    .fine-print {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.7;
+      margin-top: 0.75rem;
+    }
+
+    .fine-print a { color: #0070ba; font-weight: 700; text-decoration: none; }
+    .fine-print a:hover { text-decoration: underline; }
+
+    /* ---- RULES ---- */
+    .rules-wrap {
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+
+    .rules-header {
+      background: #003078;
+      padding: 1rem 1.5rem;
+    }
+
+    .rules-header h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+    }
+
+    .rule {
+      padding: 1.1rem 1.5rem;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .rule:last-child { border-bottom: none; }
+    .rule:nth-child(even) { background: #fafafa; }
+
+    .rule-head {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #64a70b;
+      margin-bottom: 0.4rem;
+    }
+
+    .rule-body {
+      font-size: 13px;
+      line-height: 1.75;
+      color: #555;
+    }
+
+    .rule-body strong { color: #003078; font-weight: 700; }
+
+    /* ---- CONTACT ---- */
+    .contact {
+      background: #f4f6f8;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .contact-dot {
+      width: 42px; height: 42px;
+      background: #003078;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-dot svg { fill: #fff; }
+
+    .contact-text p { font-size: 14px; color: #555; margin-bottom: 2px; }
+    .contact-text a { color: #0070ba; font-weight: 700; text-decoration: none; }
+    .contact-text a:hover { text-decoration: underline; }
+    .contact-label { font-size: 12px; font-weight: 700; color: #003078; margin-bottom: 4px; display: block; }
+
+    /* ---- FOOTER ---- */
+    .footer {
+      background: #003078;
+      padding: 1.25rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+    }
+
+    .footer p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .footer a {
+      font-size: 12px;
+      color: #64a70b;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 600px) {
+      body { padding: 0; }
+      .page { border-radius: 0; }
+      .hero { padding: 2rem 1.5rem; }
+      .hero-title { font-size: 36px; }
+      .content { padding: 0 1.5rem 2rem; }
+      .design-space { margin: 1.5rem; }
+      .footer { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="ca-header">
+    <div class="ca-header-logo">Columbia <span>Association</span></div>
+    <div style="font-size:12px; color:rgba(255,255,255,0.6);">Summer 2026</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-eyebrow">Columbia Association &mdash; Summer 2026</p>
+    <h1 class="hero-title">Pool Party <span>Bingo</span></h1>
+    <p class="hero-sub">Visit all 23 of CA's outdoor pools and the Columbia Swim Center. Complete your card. Win a party.</p>
+    <div class="hero-pills">
+      <span class="pill">Memorial Day &ndash; Labor Day</span>
+      <span class="pill">Open to everyone</span>
+      <span class="pill">10 prizes available</span>
+    </div>
+  </div>
+
+  <!-- DESIGN SPACE FOR BINGO CARD / FLAMINGO IMAGE -->
+  <div class="design-space">
+    <p>&#x1F5BC; Image placeholder</p>
+    <p class="sub">Insert bingo card photo, flamingo graphic, or pool photography here</p>
+  </div>
+
+  <div class="content">
+
+    <!-- POOLS -->
+    <div class="section">
+      <span class="section-label">Columbia's outdoor pool network</span>
+      <h2 class="section-heading">23 pools. One summer. Go explore.</h2>
+      <p class="prose">Columbia Association maintains one of the most remarkable outdoor aquatics networks in the region &mdash; 23 outdoor pools spread across Columbia's nine villages, plus the year-round Columbia Swim Center. Each pool has its own character. This summer, your bingo card is your invitation to visit them all.</p>
+      <div class="pools">
+        <span class="pool-tag">Bryant Woods</span>
+        <span class="pool-tag">Clary's Forest</span>
+        <span class="pool-tag">Clemens Crossing</span>
+        <span class="pool-tag">Dasher Green</span>
+        <span class="pool-tag">Dickinson</span>
+        <span class="pool-tag">Dorsey Hall</span>
+        <span class="pool-tag">Faulkner Ridge</span>
+        <span class="pool-tag">Hawthorn</span>
+        <span class="pool-tag">Hobbit's Glen</span>
+        <span class="pool-tag">Hopewell</span>
+        <span class="pool-tag">Huntington</span>
+        <span class="pool-tag">Jeffers Hill</span>
+        <span class="pool-tag">Kendall Ridge</span>
+        <span class="pool-tag">Locust Park</span>
+        <span class="pool-tag">Longfellow</span>
+        <span class="pool-tag">Macgill's Common</span>
+        <span class="pool-tag">Phelps Luck</span>
+        <span class="pool-tag">River Hill</span>
+        <span class="pool-tag">Running Brook</span>
+        <span class="pool-tag">Stevens Forest</span>
+        <span class="pool-tag">Swansfield</span>
+        <span class="pool-tag">Talbott Springs</span>
+        <span class="pool-tag">Thunder Hill</span>
+        <span class="pool-tag green">Columbia Swim Center</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- HOW TO PLAY -->
+    <div class="section">
+      <span class="section-label">How to play</span>
+      <h2 class="section-heading">Simple as a summer afternoon.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-title">Pick up a card</div>
+          <div class="step-desc">Grab a free bingo card at any CA outdoor pool or the Columbia Swim Center while supplies last.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-title">Swim. Get stamped.</div>
+          <div class="step-desc">Visit each pool during regular operating hours and have a CA staff member stamp your card.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-title">Complete all 24</div>
+          <div class="step-desc">Fill every location square &mdash; all 23 outdoor pools plus the Columbia Swim Center.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-title">Submit your card</div>
+          <div class="step-desc">Bring your completed card to any CA membership sales office by Labor Day to claim your prize.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PRIZE -->
+    <div class="section">
+      <span class="section-label">The prize</span>
+      <h2 class="section-heading">Win a pool party. On us.</h2>
+      <p class="prose">The first 10 households to submit a fully completed, verified bingo card will each win a complimentary outdoor pool party at a Columbia Association pool. Here's what's included:</p>
+
+      <div class="prize-card">
+        <div class="prize-title">A free kids' pool party for your family</div>
+        <p class="prize-desc">Up to 20 guests. Up to 1 hour 45 minutes of dedicated pool time. One outdoor table provided. Available at any of CA's 23 outdoor pools, subject to availability. Winners have until the end of the 2027 outdoor pool season to use their prize.</p>
+        <div class="prize-stats">
+          <span class="prize-stat">Value: up to $180</span>
+          <span class="prize-stat">Up to 20 guests</span>
+          <span class="prize-stat">1 hr 45 min</span>
+          <span class="prize-stat">10 prizes total</span>
+        </div>
+      </div>
+
+      <div class="party-grid">
+        <div class="party-item">
+          <div class="party-lbl">Start times</div>
+          <div class="party-val">1pm or 3pm</div>
+        </div>
+        <div class="party-item">
+          <div class="party-lbl">What's included</div>
+          <div class="party-val">Booking fee + 1 outdoor table</div>
+        </div>
+        <div class="party-item">
+          <div class="party-lbl">Additional costs</div>
+          <div class="party-val">Winner's responsibility</div>
+        </div>
+        <div class="party-item">
+          <div class="party-lbl">Use by</div>
+          <div class="party-val">End of 2027 pool season</div>
+        </div>
+      </div>
+
+      <p class="fine-print">The prize covers the pool party booking fee (up to $180). Any costs beyond the booking fee &mdash; food, decorations, weekend surcharges &mdash; are the winner's responsibility per CA's standard pool party policies. <a href="https://columbiaassociation.org/programs-services/aquatics/party-with-ca/">Learn more about CA pool parties &rarr;</a></p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- RULES -->
+    <div class="section">
+      <span class="section-label">Official contest rules</span>
+      <h2 class="section-heading">Full rules</h2>
+
+      <div class="rules-wrap">
+        <div class="rules-header">
+          <h2>Columbia Association Pool Party Bingo &mdash; Official Contest Rules</h2>
+        </div>
+
+        <div class="rule">
+          <div class="rule-head">Promotion period</div>
+          <div class="rule-body">This promotion runs from Memorial Day weekend (May 24, 2026) through Labor Day (September 7, 2026). Completed cards must be submitted by Labor Day to be eligible for a prize.</div>
+        </div>
+
+        <div class="rule">
+          <div class="rule-head">Eligibility</div>
+          <div class="rule-body">Open to the general public. Only one prize may be awarded per household during the promotion period, regardless of the number of cards submitted. Columbia Association employees and members of their immediate household are not eligible to win. Participants under the age of 18 must have a parent or guardian present to claim a prize.</div>
+        </div>
+
+        <div class="rule">
+          <div class="rule-head">How to earn stamps</div>
+          <div class="rule-body">Bingo cards are available at any CA outdoor pool or the Columbia Swim Center while supplies last. To earn a stamp at each location, participants must visit that pool during regular operating hours and have their card stamped by a CA staff member on duty. Stamps may not be collected by proxy.</div>
+        </div>
+
+        <div class="rule">
+          <div class="rule-head">Winning and submission</div>
+          <div class="rule-body">A card is complete when all 24 location squares have been stamped &mdash; one for each of CA's 23 outdoor pools and the Columbia Swim Center. The center FREE space does not require a stamp. Completed cards must be submitted in person at a CA membership sales office during regular business hours. <strong>The first 10 households to submit a fully completed, verified card will each receive a prize.</strong> Once 10 prizes have been claimed, no further prizes are available. Columbia Association will retain all submitted winning cards as proof of completion.</div>
+        </div>
+
+        <div class="rule">
+          <div class="rule-head">The prize</div>
+          <div class="rule-body">Each winning household receives one (1) complimentary outdoor pool party booking at a Columbia Association outdoor pool (approximate value: up to $180). The prize covers the booking fee only. All other costs are the winner's responsibility. The prize has no cash value, is non-transferable, and must be redeemed no later than the end of the 2027 outdoor pool season. Prizes not redeemed by that date are forfeited. Party bookings are subject to availability and CA's standard pool party policies at the time of redemption.</div>
+        </div>
+
+        <div class="rule">
+          <div class="rule-head">Card integrity</div>
+          <div class="rule-body">Cards that are damaged, altered, duplicated, or otherwise tampered with are void and ineligible. CA staff will verify all submitted cards before awarding prizes. Columbia Association reserves the right to request additional verification and to disqualify any card it determines does not reflect legitimate, in-person visits to each location.</div>
+        </div>
+
+        <div class="rule">
+          <div class="rule-head">General conditions</div>
+          <div class="rule-body">All decisions made by Columbia Association are final. Columbia Association reserves the right to modify or cancel this promotion at any time. Prizes are non-transferable and have no cash value.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="contact">
+      <div class="contact-dot">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
+      <div class="contact-text">
+        <span class="contact-label">Questions about the promotion?</span>
+        <p>Contact the CA Aquatics Office at <a href="tel:4103126332">410-312-6332</a> or <a href="mailto:aquatics@columbiaassociation.org">aquatics@columbiaassociation.org</a></p>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>&copy; 2026 Columbia Association. All rights reserved.</p>
+    <a href="https://columbiaassociation.org">columbiaassociation.org</a>
+  </div>
+
+</div><!-- /page -->
+
+</body>
+</html>
